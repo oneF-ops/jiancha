@@ -7,26 +7,7 @@ const bot = new Telegraf(process.env.BOT_TOKEN);
 // ================= CONFIG =================
 const ADMIN_ID = Number(process.env.ADMIN_ID);
 const REPORT_GROUP_ID = Number(process.env.REPORT_GROUP_ID);
-
-//关键词捕捉
-const KEYWORDS = [
-  "大",
-  "小",
-  "单",
-  "双",
-  "大单",
-"大双",
-"小单",
-"小双",
-"d",
-"x",
-"dan",
-"s",
-"dd",
-"ds",
-"xd",
-"xs"
-];
+const isAdmin = (ctx) => ctx.from.id === ADMIN_ID;
 
 //监控群ID
 const MONITOR_GROUPS = [
@@ -123,7 +104,9 @@ async function refreshCache() {
 }
 
 // 立即加载一次
-refreshCache();
+(async () => {
+  await refreshCache();
+})();
 
 // 每5秒刷新
 setInterval(async () => {
